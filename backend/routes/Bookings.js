@@ -102,7 +102,7 @@ router.get('/user', authMiddleware, async (req, res) => {
       bookings: bookings || [] 
     });
   } catch (error) {
-    console.error('❌ Error fetching user bookings:', error);
+    console.error('  Error fetching user bookings:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error fetching bookings',
@@ -129,7 +129,7 @@ router.get('/provider/requests', authMiddleware, async (req, res) => {
       requests: requests || [] 
     });
   } catch (error) {
-    console.error('❌ Error fetching requests:', error);
+    console.error('  Error fetching requests:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error fetching requests',
@@ -156,7 +156,7 @@ router.get('/provider/bookings', authMiddleware, async (req, res) => {
       bookings: bookings || [] 
     });
   } catch (error) {
-    console.error('❌ Error fetching bookings:', error);
+    console.error('  Error fetching bookings:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error fetching bookings',
@@ -208,7 +208,7 @@ router.post('/', authMiddleware, async (req, res) => {
     });
 
     await booking.save();
-    console.log(`✅ Booking created: ${booking._id}`);
+    console.log(`  Booking created: ${booking._id}`);
 
     res.status(201).json({ 
       success: true, 
@@ -216,7 +216,7 @@ router.post('/', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error creating booking:', error);
+    console.error('  Error creating booking:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error creating booking',
@@ -246,7 +246,7 @@ router.put('/:bookingId/accept', authMiddleware, async (req, res) => {
       });
     }
 
-    console.log(`✅ Booking accepted: ${bookingId}`);
+    console.log(`  Booking accepted: ${bookingId}`);
 
     res.json({ 
       success: true, 
@@ -254,7 +254,7 @@ router.put('/:bookingId/accept', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error accepting booking:', error);
+    console.error('  Error accepting booking:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error accepting booking',
@@ -281,7 +281,7 @@ router.put('/:bookingId/reject', authMiddleware, async (req, res) => {
       });
     }
 
-    console.log(`✅ Booking rejected: ${bookingId}`);
+    console.log(`  Booking rejected: ${bookingId}`);
 
     res.json({ 
       success: true, 
@@ -289,7 +289,7 @@ router.put('/:bookingId/reject', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error rejecting booking:', error);
+    console.error('  Error rejecting booking:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error rejecting booking',
@@ -319,7 +319,7 @@ router.put('/:bookingId/complete', authMiddleware, async (req, res) => {
       });
     }
 
-    console.log(`✅ Booking completed: ${bookingId}`);
+    console.log(`  Booking completed: ${bookingId}`);
 
     res.json({ 
       success: true, 
@@ -327,7 +327,7 @@ router.put('/:bookingId/complete', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error completing booking:', error);
+    console.error('  Error completing booking:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error completing booking',
@@ -361,7 +361,7 @@ router.put('/:bookingId/cancel', authMiddleware, async (req, res) => {
     booking.status = 'cancelled';
     await booking.save();
 
-    console.log(`✅ Booking cancelled: ${bookingId}`);
+    console.log(`  Booking cancelled: ${bookingId}`);
 
     res.json({ 
       success: true, 
@@ -369,7 +369,7 @@ router.put('/:bookingId/cancel', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error cancelling booking:', error);
+    console.error('  Error cancelling booking:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error cancelling booking',
@@ -412,7 +412,7 @@ router.put('/:bookingId/rate', authMiddleware, async (req, res) => {
     booking.review = review || '';
     await booking.save();
 
-    console.log(`✅ Booking rated: ${bookingId}`);
+    console.log(`  Booking rated: ${bookingId}`);
 
     res.json({ 
       success: true, 
@@ -420,7 +420,7 @@ router.put('/:bookingId/rate', authMiddleware, async (req, res) => {
       booking 
     });
   } catch (error) {
-    console.error('❌ Error submitting rating:', error);
+    console.error('  Error submitting rating:', error);
     res.status(500).json({ 
       success: false, 
       message: 'Error submitting rating',

@@ -1,6 +1,4 @@
 
-
-////////////////////////////
 // backend/server.js
 // Load environment variables from .env file
 require('dotenv').config();
@@ -66,9 +64,9 @@ mongoose.connect(MONGODB_URI, {
   useNewUrlParser: true,
   useUnifiedTopology: true,
 })
-  .then(() => console.log('✅ MongoDB connected'))
+  .then(() => console.log('  MongoDB connected'))
   .catch((err) => {
-    console.error('❌ MongoDB connection error:', err.message);
+    console.error('  MongoDB connection error:', err.message);
     process.exit(1);
   });
 
@@ -221,9 +219,9 @@ app.post('/api/auth/register', async (req, res) => {
       }
     });
 
-    console.log(`✅ User registered: ${user.email} (${user.role})`);
+    console.log(`  User registered: ${user.email} (${user.role})`);
   } catch (error) {
-    console.error('❌ Register error:', error);
+    console.error('  Register error:', error);
     res.status(400).json({ error: error.message });
   }
 });
@@ -274,9 +272,9 @@ app.post('/api/auth/login', async (req, res) => {
       }
     });
 
-    console.log(`✅ User logged in: ${user.email}`);
+    console.log(`  User logged in: ${user.email}`);
   } catch (error) {
-    console.error('❌ Login error:', error);
+    console.error('  Login error:', error);
     res.status(400).json({ error: error.message });
   }
 });
@@ -347,9 +345,9 @@ app.get('/api/user/profile', authMiddleware, async (req, res) => {
       }
     });
 
-    console.log('✅ Profile data sent');
+    console.log('  Profile data sent');
   } catch (error) {
-    console.error('❌ Error fetching profile:', error);
+    console.error('  Error fetching profile:', error);
     res.status(400).json({ error: error.message });
   }
 });
@@ -359,7 +357,7 @@ app.put('/api/user/profile', authMiddleware, upload.single('profileImage'), asyn
   try {
     const { phone, address, city, state, zipcode, bio } = req.body;
 
-    console.log('📤 PUT /api/user/profile - User:', req.user.email);
+    console.log('  PUT /api/user/profile - User:', req.user.email);
 
     // Validate required fields
     if (!phone || !address || !city || !state || !zipcode || !bio) {
@@ -438,9 +436,9 @@ app.put('/api/user/profile', authMiddleware, upload.single('profileImage'), asyn
       }
     });
 
-    console.log(`✅ Profile updated: ${updatedUser.email}`);
+    console.log(`  Profile updated: ${updatedUser.email}`);
   } catch (error) {
-    console.error('❌ Profile update error:', error);
+    console.error('  Profile update error:', error);
     res.status(400).json({ error: error.message });
   }
 });
@@ -466,7 +464,7 @@ app.put('/api/auth/profile', authMiddleware, async (req, res) => {
     ).select('-password');
 
     res.json({ user: updatedUser });
-    console.log(`✅ Profile updated: ${updatedUser.email}`);
+    console.log(`  Profile updated: ${updatedUser.email}`);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
@@ -494,7 +492,7 @@ app.post('/api/auth/change-password', authMiddleware, async (req, res) => {
     await User.findByIdAndUpdate(req.user._id, { password: hashedPassword });
 
     res.json({ message: 'Password changed successfully' });
-    console.log(`✅ Password changed: ${req.user.email}`);
+    console.log(`  Password changed: ${req.user.email}`);
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
@@ -549,7 +547,7 @@ app.use((req, res) => {
 
 // ============ ERROR HANDLER ============
 app.use((error, req, res, next) => {
-  console.error('❌ Error:', error);
+  console.error('  Error:', error);
   if (error instanceof multer.MulterError) {
     return res.status(400).json({ error: 'File upload error: ' + error.message });
   }

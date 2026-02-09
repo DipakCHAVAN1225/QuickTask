@@ -66,7 +66,7 @@ router.get('/user-bookings', authMiddleware, async (req, res) => {
       .sort({ createdAt: -1 })
       .toArray();
     
-    console.log('✅ Found', bookings.length, 'bookings');
+    console.log('  Found', bookings.length, 'bookings');
     res.json({ 
       success: true, 
       bookings: bookings || [] 
@@ -130,7 +130,7 @@ router.post("/verify", verifyToken, async (req, res) => {
       });
     }
 
-    console.log('✅ Verifying payment:', transactionId);
+    console.log('  Verifying payment:', transactionId);
 
     res.json({
       success: true,

@@ -15,7 +15,7 @@ router.post('/register', async (req, res) => {
   try {
     const { name, email, password, role, businessName, serviceType } = req.body;
 
-    // ✅ Check based on role type
+    //   Check based on role type
     if (role === 'user') {
       if (!name || !email || !password) {
         return res.status(400).json({ error: 'Missing required fields' });
@@ -90,7 +90,7 @@ router.post('/login', async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
-    // ✅ For provider login, also validate businessName and serviceType
+    //   For provider login, also validate businessName and serviceType
     if (isProviderLogin) {
       if (!businessName || !serviceType) {
         return res.status(400).json({ error: 'Business name and service type are required for provider login' });
@@ -104,7 +104,7 @@ router.post('/login', async (req, res) => {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
-    // ✅ For provider login, also check businessName and serviceType match
+    //   For provider login, also check businessName and serviceType match
     if (isProviderLogin) {
       if (user.name !== businessName || user.serviceType !== serviceType) {
         return res.status(401).json({ error: 'Invalid credentials - business name or service type mismatch' });

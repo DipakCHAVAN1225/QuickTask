@@ -17,7 +17,7 @@ router.get("/", async (req, res) => {
       .select('-password')
       .lean();
     
-    console.log(`✅ Found ${providers.length} providers`);
+    console.log(`  Found ${providers.length} providers`);
     
     res.json({
       success: true,
@@ -53,7 +53,7 @@ router.get("/", async (req, res) => {
       }))
     });
   } catch (error) {
-    console.error('❌ Error fetching providers:', error.message);
+    console.error('  Error fetching providers:', error.message);
     res.status(500).json({ 
       success: false,
       message: error.message 
@@ -79,7 +79,7 @@ router.get("/:id", async (req, res) => {
       });
     }
     
-    console.log('✅ Found provider:', provider.name);
+    console.log('  Found provider:', provider.name);
     
     res.json({
       success: true,
@@ -113,7 +113,7 @@ router.get("/:id", async (req, res) => {
       coverImage: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=300&fit=crop'
     });
   } catch (error) {
-    console.error('❌ Error fetching provider:', error.message);
+    console.error('  Error fetching provider:', error.message);
     res.status(500).json({ 
       success: false,
       message: error.message 
@@ -140,7 +140,7 @@ router.get("/:id/available-times", async (req, res) => {
       availableTimes
     });
   } catch (error) {
-    console.error('❌ Error fetching available times:', error.message);
+    console.error('  Error fetching available times:', error.message);
     res.status(500).json({ 
       success: false,
       message: error.message 
