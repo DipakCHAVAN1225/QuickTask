@@ -2,64 +2,65 @@
 // backend/routes/providers.js
 const express = require("express");
 const router = express.Router();
-const auth = require("../middleware/Auth");
-const User = require("../models/user");
-const Payment = require("../models/payment");
+const auth = require("../middleware/Auth.middleware");
+const User = require("../models/user.model");
+const Payment = require("../models/payment.model");
+const authController=require("../controller/auth.controller")
 
 // ========================================================
 // GET /api/providers - Get all providers
 // ========================================================
-router.get("/", async (req, res) => {
-  try {
-    console.log('📖 Fetching all providers...');
+// router.get("/", async (req, res) => {
+//   try {
+//     console.log('📖 Fetching all providers...');
     
-    const providers = await User.find({ role: 'provider' })
-      .select('-password')
-      .lean();
+//     const providers = await User.find({ role: 'provider' })
+//       .select('-password')
+//       .lean();
     
-    console.log(`  Found ${providers.length} providers`);
+//     console.log(`  Found ${providers.length} providers`);
     
-    res.json({
-      success: true,
-      providers: providers.map(provider => ({
-        id: provider._id,
-        name: provider.name,
-        email: provider.email,
-        phone: provider.phone || '',
-        address: provider.address || '',
-        businessName: provider.businessName || '',
-        service: provider.serviceType || '',
-        services: provider.services || [],
-        price: provider.pricePerHour || 500,
-        maxPrice: provider.maxPrice || 1500,
-        experience: provider.yearsOfExperience ? `${provider.yearsOfExperience} years` : '5 years',
-        responseTime: provider.responseTime || '15 mins',
-        completionRate: provider.completionRate || 98,
-        rating: provider.rating || 4.5,
-        reviews: provider.totalReviews || 0,
-        dp: provider.dp || 'https://via.placeholder.com/150',
-        bio: provider.bio || '',
-        location: provider.address || '',
-        description: provider.bio || `Professional ${provider.serviceType} expert`,
-        aboutMe: provider.bio || `I am a certified ${provider.serviceType} provider`,
-        policies: {
-          cancellation: `Free cancellation up to ${provider.cancellationPolicy?.hoursBeforeCancel || 2} hours before appointment`,
-          rescheduling: provider.cancellationPolicy?.allowRescheduling ? 'You can reschedule anytime' : 'Limited rescheduling',
-          guarantee: provider.cancellationPolicy?.guaranteeType || '100% satisfaction guarantee'
-        },
-        isAvailable: provider.isAvailable || true,
-        workingHours: provider.workingHours || { start: '09:00 AM', end: '06:00 PM' },
-        coverImage: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=300&fit=crop'
-      }))
-    });
-  } catch (error) {
-    console.error('  Error fetching providers:', error.message);
-    res.status(500).json({ 
-      success: false,
-      message: error.message 
-    });
-  }
-});
+//     res.json({
+//       success: true,
+//       providers: providers.map(provider => ({
+//         id: provider._id,
+//         name: provider.name,
+//         email: provider.email,
+//         phone: provider.phone || '',
+//         address: provider.address || '',
+//         businessName: provider.businessName || '',
+//         service: provider.serviceType || '',
+//         services: provider.services || [],
+//         price: provider.pricePerHour || 500,
+//         maxPrice: provider.maxPrice || 1500,
+//         experience: provider.yearsOfExperience ? `${provider.yearsOfExperience} years` : '5 years',
+//         responseTime: provider.responseTime || '15 mins',
+//         completionRate: provider.completionRate || 98,
+//         rating: provider.rating || 4.5,
+//         reviews: provider.totalReviews || 0,
+//         dp: provider.dp || 'https://via.placeholder.com/150',
+//         bio: provider.bio || '',
+//         location: provider.address || '',
+//         description: provider.bio || `Professional ${provider.serviceType} expert`,
+//         aboutMe: provider.bio || `I am a certified ${provider.serviceType} provider`,
+//         policies: {
+//           cancellation: `Free cancellation up to ${provider.cancellationPolicy?.hoursBeforeCancel || 2} hours before appointment`,
+//           rescheduling: provider.cancellationPolicy?.allowRescheduling ? 'You can reschedule anytime' : 'Limited rescheduling',
+//           guarantee: provider.cancellationPolicy?.guaranteeType || '100% satisfaction guarantee'
+//         },
+//         isAvailable: provider.isAvailable || true,
+//         workingHours: provider.workingHours || { start: '09:00 AM', end: '06:00 PM' },
+//         coverImage: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=500&h=300&fit=crop'
+//       }))
+//     });
+//   } catch (error) {
+//     console.error('  Error fetching providers:', error.message);
+//     res.status(500).json({ 
+//       success: false,
+//       message: error.message 
+//     });
+//   }
+// });
 
 // ========================================================
 // GET /api/providers/:id - Get single provider by ID
@@ -184,5 +185,15 @@ router.get("/earnings/:providerId", async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 });
+
+
+// get provider by id
+router.get("/api/providers/:id",authController.getSingleProvider)
+// get all provider
+router.get("/api/providers",authController.getAllProvider)
+// change password
+router.put("/api/auth/change-password")
+// update profile
+router.put("/api/auth/profile")
 
 module.exports = router;

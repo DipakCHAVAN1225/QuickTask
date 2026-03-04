@@ -1,0 +1,285 @@
+Since you want **User and Provider in the same model**, we will design a **single `User` model with role-based fields** and then list **all required models with only fields** (no code logic). This is common in MERN projects and keeps authentication simple.
+
+Below is a **clean database design for your QuickTask home service platform**.
+
+---
+
+# 1. User Model (User + Provider in One)
+
+Fields:
+
+```
+_id
+name
+email
+password
+phone
+role (user | provider)
+
+profileImage
+
+address
+city
+state
+pincode
+
+# provider specific
+servicesOffered [serviceId]
+experience
+description
+isAvailable
+rating
+totalReviews
+
+createdAt
+updatedAt
+```
+
+Explanation:
+
+* `role` determines whether the account is **normal user or provider**
+* Provider-specific fields are used only if role = `provider`
+
+---
+
+# 2. Service Category Model
+
+Fields:
+
+```
+_id
+name
+icon
+description
+createdAt
+```
+
+Examples:
+
+* Plumbing
+* Electrician
+* Home Cleaning
+* AC Repair
+
+---
+
+# 3. Service Model
+
+Fields:
+
+```
+_id
+title
+description
+categoryId
+providerId
+price
+duration
+location
+isActive
+createdAt
+updatedAt
+```
+
+Purpose:
+
+Defines the **service offered by providers**.
+
+---
+
+# 4. Booking Model
+
+Core model of the system.
+
+Fields:
+
+```
+_id
+userId
+providerId
+serviceId
+
+bookingDate
+bookingTime
+
+serviceAddress
+city
+pincode
+
+totalAmount
+
+status (pending | accepted | rejected | completed | cancelled)
+
+paymentStatus (pending | paid | failed)
+
+createdAt
+updatedAt
+```
+
+Purpose:
+
+Stores **booking between user and provider**.
+
+---
+
+# 5. Payment Model
+
+Fields:
+
+```
+_id
+bookingId
+userId
+providerId
+
+amount
+paymentMethod (card | upi | cash)
+
+paymentStatus (pending | completed | failed)
+
+transactionId
+
+paidAt
+createdAt
+```
+
+Purpose:
+
+Stores **payment records**.
+
+---
+
+# 6. Review Model
+
+Fields:
+
+```
+_id
+bookingId
+userId
+providerId
+
+rating
+reviewText
+
+createdAt
+```
+
+Purpose:
+
+Users review providers.
+
+---
+
+# 7. Notification Model
+
+Useful for real systems.
+
+Fields:
+
+```
+_id
+userId
+title
+message
+type
+isRead
+createdAt
+```
+
+Example:
+
+* Booking confirmed
+* Payment successful
+
+---
+
+# 8. Provider Availability Model (Recommended)
+
+Prevents double booking.
+
+Fields:
+
+```
+_id
+providerId
+
+dayOfWeek
+startTime
+endTime
+
+isAvailable
+
+createdAt
+```
+
+Example:
+
+```
+Monday
+10:00 AM
+5:00 PM
+```
+
+---
+
+# Final Models List
+
+Your project database will have:
+
+```
+User
+ServiceCategory
+Service
+Booking
+Payment
+Review
+Notification
+ProviderAvailability
+```
+
+Total **8 collections**.
+
+---
+
+# Real System Flow
+
+```
+User registers
+     ↓
+Provider registers
+     ↓
+Provider adds services
+     ↓
+User searches services
+     ↓
+User creates booking
+     ↓
+Provider accepts booking
+     ↓
+Payment processed
+     ↓
+User leaves review
+```
+
+---
+
+# One More Important Model (Optional but Powerful)
+
+For scalability you can add:
+
+**ServiceRequest**
+
+Used before booking.
+
+But for your **college / portfolio MERN project**, the **8 models above are perfect**.
+
+---
+
+If you want, I can also show you:
+
+* **The best folder structure for this project (backend architecture)**
+* **Complete API list for this platform (30+ APIs)**
+* **How to design the booking system properly (very important)**
+
+These will make your project **look like a real startup-level MERN application.**
