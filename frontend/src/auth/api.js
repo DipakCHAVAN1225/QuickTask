@@ -1,6 +1,6 @@
 
 // frontend/src/auth/api.js
-const BASE_URL = import.meta.env.VITE_API_URL || ''; // set to http://localhost:3000 in frontend .env if desired
+const BASE_URL = import.meta.env.VITE_API_URL; // set to http://localhost:3000 in frontend .env if desired
 
 function buildUrl(url) {
   const trimmed = url.trim();

@@ -1,14 +1,14 @@
 
 
 // frontend/src/App.jsx
-import React, { useState } from "react";
+import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from './auth/AuthContext';
+import {AuthProvider} from "./auth/AuthProvider";
 
 // Components
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import Categories from "./components/Categories";
+// import Categories from "./components/Categories";
 import ServicesGrid from "./components/ServicesGrid";
 import HowItWorks from "./components/HowItWorks";
 import Testimonials from "./components/Testimonials";
@@ -23,7 +23,7 @@ import Register from "./pages/Register";
 import Login from "./pages/Login";
 import ProviderDashboard from "./pages/ProviderDashboard";
 import UserDashboard from "./pages/UserDash";
-import Mybookings from "./pages/Mybookings";
+import Mybookings from "./pages/MyBookings";
 import MyProfile from "./pages/MyProfile";
 
 // SVG Icons
@@ -77,7 +77,7 @@ function HomePage({ selectedProvider, onSelectProvider, onBackFromBooking }) {
       <main className="pt-20">
         <Hero />
         <ImageSlider />
-        <Categories />
+        {/* <Categories /> */}
         <ServicesGrid />
         <ProviderListing 
           onSelectProvider={onSelectProvider}
@@ -204,7 +204,7 @@ function AppRoutes() {
 export default function App() {
   return (
     <AuthProvider>
-      {/* ✅ Navbar is INSIDE AuthProvider so it can use useAuth() */}
+      {/*   Navbar is INSIDE AuthProvider so it can use useAuth() */}
       <Navbar />
       <main className="min-h-screen bg-[#EDEDED] text-gray-800">
         <AppRoutes />

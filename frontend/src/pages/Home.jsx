@@ -19,36 +19,36 @@ const CATEGORIES = [
 ];
 
 const SERVICES = [
-  {
-    id: 1,
-    title: "Full Home Deep Cleaning",
-    desc: "2-3 hours • Professional equipment • Trusted experts",
-    price: "From $29",
-    img: "https://via.placeholder.com/280x160?text=Cleaning",
-  },
-  {
-    id: 2,
-    title: "AC Installation & Repair",
-    desc: "Certified technicians • Spare parts available",
-    price: "From $49",
-    img: "https://via.placeholder.com/280x160?text=AC+Repair",
-  },
-  {
-    id: 3,
-    title: "At-home Haircut & Styling",
-    desc: "Experienced stylists • Sanitized tools",
-    price: "From $19",
-    img: "https://via.placeholder.com/280x160?text=Salon",
-  },
-  {
-    id: 4,
-    title: "Domestic Plumbing Service",
-    desc: "Leak fixes • Pipe replacement • 24/7 support",
-    price: "From $39",
-    img: "https://via.placeholder.com/280x160?text=Plumbing",
-  },
-];
-
+//   {
+//     id: 1,
+//     title: "Full Home Deep Cleaning",
+//     desc: "2-3 hours • Professional equipment • Trusted experts",
+//     price: "From ₹29",
+//     img: "https://via.placeholder.com/280x160?text=Cleaning",
+//   },
+//   {
+//     id: 2,
+//     title: "AC Installation & Repair",
+//     desc: "Certified technicians • Spare parts available",
+//     price: "From ₹49",
+//     img: "https://via.placeholder.com/280x160?text=AC+Repair",
+//   },
+//   {
+//     id: 3,
+//     title: "At-home Haircut & Styling",
+//     desc: "Experienced stylists • Sanitized tools",
+//     price: "From ₹19",
+//     img: "https://via.placeholder.com/280x160?text=Salon",
+//   },
+//   {
+//     id: 4,
+//     title: "Domestic Plumbing Service",
+//     desc: "Leak fixes • Pipe replacement • 24/7 support",
+//     price: "From ₹39",
+//     img: "https://via.placeholder.com/280x160?text=Plumbing",
+//   },
+// ];
+]
 export default function Home() {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState(null);

@@ -42,7 +42,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const data = await apiFetch("/auth/login", {
+      const data = await apiFetch(`http://localhost:3000/api/auth/login`, {
         method: "POST",
         body: JSON.stringify({
           role: "user",
@@ -74,7 +74,7 @@ export default function Login() {
 
     setLoading(true);
     try {
-      const data = await apiFetch("/auth/login", {
+      const data = await apiFetch(`http://localhost:3000/api/auth/login`, {
         method: "POST",
         body: JSON.stringify({
           role: "provider",

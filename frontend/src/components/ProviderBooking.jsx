@@ -24,7 +24,7 @@ export default function ProviderBooking({ providerId, onBack }) {
 
   // Debug auth on component mount
   useEffect(() => {
-    console.log('🔐 ProviderBooking mounted. Auth state:', {
+    console.log(' ProviderBooking mounted. Auth state:', {
       hasToken: !!auth?.token,
       hasUser: !!auth?.user,
       token: auth?.token?.substring(0, 20) + '...',
@@ -32,6 +32,7 @@ export default function ProviderBooking({ providerId, onBack }) {
     });
   }, [auth]);
 
+  // fetching provider 
   useEffect(() => {
     if (!providerId) {
       setError('Provider ID is required');
@@ -163,12 +164,12 @@ const handlePayment = async (e) => {
 
     // Validate authentication
     if (!authToken) {
-      console.error('❌ No token in auth context');
+      console.error('  No token in auth context');
       throw new Error('Not authenticated. Please log in again.');
     }
 
     if (!userId) {
-      console.error('❌ No user ID in auth context');
+      console.error(' No user ID in auth context');
       throw new Error('User information missing. Please log in again.');
     }
 
@@ -220,7 +221,7 @@ const handlePayment = async (e) => {
       throw new Error(responseData.message || `Booking failed with status ${response.status}`);
     }
 
-    console.log('✅ Booking successful!');
+    console.log('  Booking successful!');
     setBookingId(responseData._id || responseData.bookingId || `BK${Date.now().toString().slice(-8)}`);
     
     // Clear payment form and show confirmation
@@ -234,7 +235,7 @@ const handlePayment = async (e) => {
       onBack?.();
     }, 4000);
   } catch (err) {
-    console.error('❌ Payment error:', err);
+    console.error(' Payment error:', err);
     setError(err.message || 'Payment failed. Please try again.');
     setPaymentLoading(false);
   }

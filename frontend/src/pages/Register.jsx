@@ -45,7 +45,7 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      console.log("📤 User registration with:", { name: userName, email: userEmail, role: "user" });
+      console.log("  User registration with:", { name: userName, email: userEmail, role: "user" });
       
       const data = await apiFetch("/auth/register", {
         method: "POST",
@@ -57,11 +57,11 @@ export default function Signup() {
         })
       });
 
-      console.log("✅ Registration response:", data);
+      console.log("  Registration response:", data);
 
-      // ✅ FIXED: Check the response has token and user
+      //   FIXED: Check the response has token and user
       if (data?.token && data?.user) {
-        console.log("📝 Calling login with:", { token: data.token, user: data.user });
+        console.log("  Calling login with:", { token: data.token, user: data.user });
         
         login({
           token: data.token,
@@ -76,7 +76,7 @@ export default function Signup() {
         setLoading(false);
       }
     } catch (err) {
-      console.error("❌ Registration error:", err);
+      console.error("  Registration error:", err);
       setApiError(err.message || "Registration failed");
       setLoading(false);
     }
@@ -99,7 +99,7 @@ export default function Signup() {
 
     setLoading(true);
     try {
-      console.log("📤 Provider registration with:", { businessName: provBusiness, serviceType: provServiceType, email: provEmail, role: "provider" });
+      console.log("  Provider registration with:", { businessName: provBusiness, serviceType: provServiceType, email: provEmail, role: "provider" });
       
       const data = await apiFetch("/auth/register", {
         method: "POST",
@@ -112,11 +112,11 @@ export default function Signup() {
         })
       });
 
-      console.log("✅ Registration response:", data);
+      console.log("  Registration response:", data);
 
-      // ✅ FIXED: Check the response has token and user
+      //   FIXED: Check the response has token and user
       if (data?.token && data?.user) {
-        console.log("📝 Calling login with:", { token: data.token, user: data.user });
+        console.log("  Calling login with:", { token: data.token, user: data.user });
         
         login({
           token: data.token,
@@ -131,7 +131,7 @@ export default function Signup() {
         setLoading(false);
       }
     } catch (err) {
-      console.error("❌ Registration error:", err);
+      console.error("  Registration error:", err);
       setApiError(err.message || "Registration failed");
       setLoading(false);
     }
@@ -148,7 +148,6 @@ export default function Signup() {
               Join QuickTask — find local jobs or grow your service business. Create an account and start today.
             </p>
           </div>
-
           <div className="mt-4">
             <div className="w-44 h-44 rounded-xl bg-white/10 flex items-center justify-center">
               <svg className="w-24 h-24 opacity-90" viewBox="0 0 24 24" fill="none" stroke="currentColor">
@@ -210,14 +209,14 @@ export default function Signup() {
             {/* Error Message */}
             {apiError && (
               <div role="alert" className="mb-4 text-sm text-red-700 bg-red-50 p-3 rounded border border-red-200">
-                ⚠️ {apiError}
+                  {apiError}
               </div>
             )}
 
             {/* Success Message */}
             {successMsg && (
               <div role="status" className="mb-4 text-sm text-green-700 bg-green-50 p-3 rounded border border-green-200">
-                ✅ {successMsg}
+                  {successMsg}
               </div>
             )}
 
@@ -234,7 +233,7 @@ export default function Signup() {
                     placeholder="Your full name"
                     autoComplete="name"
                   />
-                  {errors.userName && <p className="text-xs text-red-600 mt-1">❌ {errors.userName}</p>}
+                  {errors.userName && <p className="text-xs text-red-600 mt-1">  {errors.userName}</p>}
                 </div>
 
                 <div>
@@ -247,7 +246,7 @@ export default function Signup() {
                     placeholder="you@example.com"
                     autoComplete="email"
                   />
-                  {errors.userEmail && <p className="text-xs text-red-600 mt-1">❌ {errors.userEmail}</p>}
+                  {errors.userEmail && <p className="text-xs text-red-600 mt-1">  {errors.userEmail}</p>}
                 </div>
 
                 <div>
@@ -260,7 +259,7 @@ export default function Signup() {
                     placeholder="At least 6 characters"
                     autoComplete="new-password"
                   />
-                  {errors.userPassword && <p className="text-xs text-red-600 mt-1">❌ {errors.userPassword}</p>}
+                  {errors.userPassword && <p className="text-xs text-red-600 mt-1">  {errors.userPassword}</p>}
                 </div>
 
                 <button
@@ -290,7 +289,7 @@ export default function Signup() {
                     placeholder="e.g. Joe's Plumbing"
                     autoComplete="organization"
                   />
-                  {errors.provBusiness && <p className="text-xs text-red-600 mt-1">❌ {errors.provBusiness}</p>}
+                  {errors.provBusiness && <p className="text-xs text-red-600 mt-1">  {errors.provBusiness}</p>}
                 </div>
 
                 <div>
@@ -307,7 +306,7 @@ export default function Signup() {
                     <option value="carpentry">Carpentry</option>
                     <option value="other">Other</option>
                   </select>
-                  {errors.provServiceType && <p className="text-xs text-red-600 mt-1">❌ {errors.provServiceType}</p>}
+                  {errors.provServiceType && <p className="text-xs text-red-600 mt-1">  {errors.provServiceType}</p>}
                 </div>
 
                 <div>
@@ -320,7 +319,7 @@ export default function Signup() {
                     placeholder="provider@example.com"
                     autoComplete="email"
                   />
-                  {errors.provEmail && <p className="text-xs text-red-600 mt-1">❌ {errors.provEmail}</p>}
+                  {errors.provEmail && <p className="text-xs text-red-600 mt-1">  {errors.provEmail}</p>}
                 </div>
 
                 <div>
@@ -333,7 +332,7 @@ export default function Signup() {
                     placeholder="At least 6 characters"
                     autoComplete="new-password"
                   />
-                  {errors.provPassword && <p className="text-xs text-red-600 mt-1">❌ {errors.provPassword}</p>}
+                  {errors.provPassword && <p className="text-xs text-red-600 mt-1">  {errors.provPassword}</p>}
                 </div>
 
                 <button

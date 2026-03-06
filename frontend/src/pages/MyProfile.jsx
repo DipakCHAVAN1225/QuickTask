@@ -74,7 +74,7 @@
 //         {/* Success Message */}
 //         {successMsg && (
 //           <div className="mb-6 p-4 bg-green-50 border border-green-200 rounded-lg text-green-700 flex items-center justify-between">
-//             <span>✅ {successMsg}</span>
+//             <span>  {successMsg}</span>
 //             <button onClick={() => setSuccessMsg('')} className="text-green-600 hover:text-green-800">
 //               <X size={18} />
 //             </button>
@@ -430,12 +430,12 @@ export default function MyProfile() {
       const authToken = localStorage.getItem('token');
       
       console.log('🔍 Profile Component - Fetching user data');
-      console.log('  Token from localStorage:', authToken ? '✅ Found' : '❌ Not found');
+      console.log('  Token from localStorage:', authToken ? '  Found' : '  Not found');
       
       if (!authToken) {
         setErrorMsg('No authentication token found. Please login first.');
         setPageLoading(false);
-        console.error('❌ No token available');
+        console.error('  No token available');
         return;
       }
 
@@ -452,7 +452,7 @@ export default function MyProfile() {
 
       if (response.ok) {
         const data = await response.json();
-        console.log('✅ Profile data received:', data);
+        console.log('  Profile data received:', data);
         setUser(data.user);
         setFormData({
           name: data.user.name || '',
@@ -469,11 +469,11 @@ export default function MyProfile() {
         }
       } else {
         const errorData = await response.json();
-        console.error('❌ API Error:', errorData);
+        console.error('  API Error:', errorData);
         setErrorMsg(errorData.error || 'Failed to load profile');
       }
     } catch (error) {
-      console.error('❌ Error fetching user data:', error);
+      console.error('  Error fetching user data:', error);
       setErrorMsg('Error loading profile: ' + error.message);
     } finally {
       setPageLoading(false);
@@ -570,7 +570,7 @@ export default function MyProfile() {
         formDataToSend.append('profileImage', profileImage);
       }
 
-      console.log('📤 Uploading profile with image...');
+      console.log('  Uploading profile with image...');
       const response = await fetch('http://localhost:3000/api/user/profile', {
         method: 'PUT',
         headers: { 'Authorization': `Bearer ${authToken}` },
@@ -581,7 +581,7 @@ export default function MyProfile() {
 
       if (response.ok) {
         const data = await response.json();
-        console.log('✅ Profile updated:', data);
+        console.log('  Profile updated:', data);
         setUser(data.user);
         setSuccessMsg('Profile updated successfully!');
         setIsEditing(false);
@@ -589,11 +589,11 @@ export default function MyProfile() {
         setErrorMsg('');
       } else {
         const errorData = await response.json();
-        console.error('❌ Update error:', errorData);
+        console.error('  Update error:', errorData);
         setErrorMsg(errorData.error || 'Failed to update profile');
       }
     } catch (error) {
-      console.error('❌ Error saving profile:', error);
+      console.error('  Error saving profile:', error);
       setErrorMsg('Error saving profile: ' + error.message);
     } finally {
       setLoading(false);
@@ -644,7 +644,7 @@ export default function MyProfile() {
       {/* Header */}
       <header className="bg-white shadow-sm sticky top-0 z-40">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+          <h1 className="text-2xl font-bold bg-gradient-to- bg-green-600 bg-clip-text text-transparent">
             My Profile
           </h1>
           <button 
@@ -693,7 +693,7 @@ export default function MyProfile() {
             <div className="bg-white rounded-2xl shadow-lg overflow-hidden">
               
               {/* Header Background */}
-              <div className="relative bg-gradient-to-br from-indigo-500 to-purple-600 h-32"></div>
+              <div className="relative bg-gradient-to-br bg-green-600 h-32"></div>
               
               <div className="px-6 pb-6">
                 {/* Avatar */}

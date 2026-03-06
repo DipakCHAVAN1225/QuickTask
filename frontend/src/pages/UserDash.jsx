@@ -6,7 +6,6 @@ import { Calendar, Users, LogOut, Menu, X, Settings } from 'lucide-react';
 
 export default function UserDash() {
   const { user, logout } = useAuth();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userData, setUserData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -40,12 +39,12 @@ export default function UserDash() {
         }
 
         const data = await response.json();
-        console.log('✅ User data fetched:', data);
+        console.log('  User data fetched:', data);
         
         // Use backend data or fallback to auth context
         setUserData(data.user || user);
       } catch (err) {
-        console.error('❌ Error fetching user data:', err);
+        console.error('  Error fetching user data:', err);
         setError(err.message);
         // Fallback to auth context user data
         setUserData(user);
@@ -106,7 +105,7 @@ export default function UserDash() {
         {/* Error Message */}
         {error && (
           <div className="mb-6 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
-            <p className="text-yellow-800 text-sm">⚠️ {error}</p>
+            <p className="text-yellow-800 text-sm">  {error}</p>
           </div>
         )}
 

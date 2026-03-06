@@ -53,21 +53,21 @@ export default function MyBookings() {
       }
 
       if (!response.ok) {
-        console.log('❌ Failed to fetch, status:', response.status);
+        console.log('  Failed to fetch, status:', response.status);
         setError(null);
         setLoading(false);
         return;
       }
 
       const data = await response.json();
-      console.log('✅ Bookings data:', data);
+      console.log('  Bookings data:', data);
       
       // Handle different response formats
       const bookingsArray = data.bookings || data.data || [];
       setBookings(bookingsArray);
       setError(null);
     } catch (err) {
-      console.error('❌ Error:', err);
+      console.error('  Error:', err);
       setError(null);
     } finally {
       setLoading(false);
@@ -340,7 +340,7 @@ export default function MyBookings() {
               <div className="text-3xl font-bold text-green-600 mb-2">
                 {bookings.filter(b => (b.bookingStatus || b.status) === 'confirmed' || (b.bookingStatus || b.status) === 'pending').length}
               </div>
-              <p className="text-slate-600 font-medium">Upcoming</p>
+              <p className="text-slate-600 font-medium">Pending</p>
             </div>
             <div className="bg-white rounded-lg p-6 border border-slate-200 text-center hover:shadow-md transition">
               <div className="text-3xl font-bold text-amber-600 mb-2">

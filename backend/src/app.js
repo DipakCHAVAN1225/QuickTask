@@ -5,8 +5,15 @@ const express = require('express');
 const cors=require('cors');
 const app=express();
 const connectDB=require("./config/db")
-const authRoutes=require("./routes/auth.routes")
 const cookieParser=require('cookie-parser');
+
+// routes
+const authRoutes=require("./routes/auth.routes")
+const userRoutes=require("./routes/user.routes")
+const providerRoutes=require("./routes/Provider.routes")
+const categoryRoutes=require("./routes/category.routes")
+const servicesRoutes=require("./routes/services.routes")
+const bookingRoutes=require("./routes/Bookings.routes")
 
 
 
@@ -21,6 +28,11 @@ connectDB()
 
 // routes
 app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/providers', providerRoutes);
+app.use('/api/categories', categoryRoutes);
+app.use('/api/services', servicesRoutes);
+app.use('/api/bookings', bookingRoutes);
 
 // Health check
 app.get('/api/health', (req, res) => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import { motion as Motion } from "framer-motion";
 
 export default function Testimonials() {
   const sliderRef = useRef(null);
@@ -60,10 +60,10 @@ export default function Testimonials() {
           "
         >
           {data.map((item) => (
-            <motion.div
+            <Motion.div
               key={item.id}
               whileHover={{ scale: 1.03 }}
-              transition={{ duration: 0.3 }}
+              transition={{ duration: 0.1 }}
               className="
                 min-w-[300px] snap-center
                 bg-white p-[2px] rounded-2xl shadow-md
@@ -98,7 +98,7 @@ export default function Testimonials() {
 
                 <div className="mt-4 h-1 w-20 bg-indigo-500/80 rounded-full"></div>
               </div>
-            </motion.div>
+            </Motion.div>
           ))}
         </div>
       </div>

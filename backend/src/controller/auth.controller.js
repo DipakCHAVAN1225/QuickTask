@@ -81,7 +81,7 @@ async function registerUser(req, res) {
         id: newUser._id,
         name: newUser.name,
         email: newUser.email,
-        role: newUser.role,
+        role: newUser.role
       },
     });
   } catch (error) {
@@ -305,74 +305,84 @@ async function changePassword(req, res) {
 
 
 async function forgotPassword(req, res) {
-  try {
+//   try {
 
-    const { email } = req.body;
+//     const { email } = req.body;
 
-    if (!email) {
-      return res.status(400).json({
-        success: false,
-        message: "Email is required"
-      });
-    }
+//     if (!email) {
+//       return res.status(400).json({
+//         success: false,
+//         message: "Email is required"
+//       });
+//     }
 
-    const user = await userModule.findOne({ email });
+//     const user = await userModule.findOne({ email });
 
-    if (!user) {
-      return res.status(404).json({
-        success: false,
-        message: "User not found with this email"
-      });
-    }
+//     if (!user) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "User not found with this email"
+//       });
+//     }
 
-    // Generate reset token
-    const { resetToken, hashedToken } = generateResetToken();
+//     // Generate reset token
+//     const { resetToken, hashedToken } = generateResetToken();
 
-    // Save hashed token in database
-    user.resetPasswordToken = hashedToken;
-    user.resetPasswordExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
+//     // Save hashed token in database
+//     user.resetPasswordToken = hashedToken;
+//     user.resetPasswordExpire = Date.now() + 15 * 60 * 1000; // 15 minutes
 
-    await user.save({ validateBeforeSave: false });
+//     await user.save({ validateBeforeSave: false });
 
-    // Create reset URL
-    // const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
-    const resetUrl = `http://localhost:3000/api/auth/forgot-password/${resetToken}`;
+//     // Create reset URL
+//     // const resetUrl = `${process.env.FRONTEND_URL}/reset-password/${resetToken}`;
+//     const resetUrl = `http://localhost:3000/api/auth/forgot-password/${resetToken}`;
 
-    const message = `
-Password Reset Request
+//     const message = `
+// Password Reset Request
 
-Click the link below to reset your password:
+// Click the link below to reset your password:
 
-${resetUrl}
+// ${resetUrl}
 
-This link will expire in 15 minutes.
-`;
-console.log("Reset Token:", resetToken);
+// This link will expire in 15 minutes.
+// `;
+// console.log("Reset Token:", resetToken);
 
-    await sendEmail({
-      email: user.email,
-      subject: "Password Reset",
-      message
-    });
+//     await sendEmail({
+//       email: user.email,
+//       subject: "Password Reset",
+//       message
+//     });
 
-    return res.status(200).json({
-      success: true,
-      message: "Password reset link sent to email"
-    });
+//     return res.status(200).json({
+//       success: true,
+//       message: "Password reset link sent to email"
+//     });
 
-  } catch (error) {
+//   } catch (error) {
 
-    console.error(error);
+//     console.error(error);
 
-    return res.status(500).json({
-      success: false,
-      message: "Server Error",
-      error: error.message
-    });
+//     return res.status(500).json({
+//       success: false,
+//       message: "Server Error",
+//       error: error.message
+//     });
 
-  }
+//   }
 }
 
+// reset password this will create in future when user click on reset password link in email and then we will verify the token and allow user to reset password
+
+async function resetPassword(req, res){
+
+}
+
+// verify email api this will create in future when user click on verify email link in email and then we will verify the token and allow user to verify email
+async function verifyEmail(req, res){
+
+}
 
 module.exports = {
   registerUser,
@@ -381,5 +391,7 @@ module.exports = {
   getUserProfile,
   updateUserProfile,
   changePassword,
-  forgotPassword
+  forgotPassword,
+  resetPassword,
+  verifyEmail
 };

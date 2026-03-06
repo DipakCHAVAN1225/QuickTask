@@ -1,8 +1,8 @@
 
-
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { AuthContext, parseJwt } from "./useAuth"; // correct
+import {  parseJwt } from "./useAuth";
+import { AuthContext } from "./AuthContext.jsx";
 
 
 export function AuthProvider({ children }) {
@@ -49,4 +49,3 @@ export function AuthProvider({ children }) {
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
-export default AuthProvider;

@@ -1,6 +1,6 @@
 
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { LogOut, Settings, Calendar, History, ChevronDown, User, Menu, X } from 'lucide-react';
 import { useAuth } from '../auth/useAuth';
@@ -8,7 +8,6 @@ import { IconPhone } from '../App'
 
 export default function Navbar() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   
   // Get user from your auth hook
@@ -40,7 +39,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
           
           {/* Logo */}
-          <Link to="/providerdashboard" className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+          <Link to="/" className="text-2xl font-extrabold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
             Quick<span className="text-gray-900">Task</span>
           </Link>
 
@@ -101,6 +100,7 @@ export default function Navbar() {
 
   // If user is logged in as a customer
   if (user && user.role === 'user') {
+
     return (
       <header className="fixed top-0 left-0 right-0 bg-white backdrop-blur-lg bg-opacity-95 shadow-xl z-50 border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
