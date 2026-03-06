@@ -17,16 +17,47 @@ const Booking = require('../models/booking.model');
 async function createBooking(req, res) {
   try {
     const userId = req.user.id;
-    const { serviceId, providerId, date } = req.body;
+    // Accept both frontend and model field names
+    const { 
+      serviceId, 
+      providerId, 
+      date, 
+      serviceType,
+      scheduledTime,
+      location,
+      description,
+      amount,
+      totalAmount 
+    } = req.body;
+    
+    // Map frontend fields to model fields
     const booking = new Booking({
+      userId: userId,
+      providerId: providerId,
+      serviceId: serviceId || null, // May be null for now
+      bookingDate: date || (scheduledTime ? new Date(scheduledTime) : new Date()),
+      bookingTime: scheduledTime ? new Date(scheduledTime).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }) : '',
+      serviceAddress: location || '',
+      city: '',
+      pincode: '',
+      totalAmount: totalAmount || amount || 0,
+      status: 'pending',
+      paymentStatus: 'pending'
+    });
+    
+    await booking.save();
+    
+    // Create payment record
+    const Payment = require('../models/payment.model');
+    const payment = new Payment({
+      booking: booking._id,
       user: userId,
-      service: serviceId,
-      provider: providerId,
-      date,
+      amount: booking.totalAmount,
       status: 'pending'
     });
-    await booking.save();
-    return res.status(200).json({
+    await payment.save();
+    
+    return res.status(201).json({
       success: true,
       message: 'Booking created successfully',
       data: booking
@@ -43,7 +74,9 @@ async function createBooking(req, res) {
 async function getUserBookings(req, res) {
   try {
     const userId = req.user.id;
-    const bookings = await Booking.find({ user: userId }).populate('service').populate('provider');
+    const bookings = await Booking.find({ userId: userId })
+      .populate('serviceId')
+      .populate('providerId', 'name profileImage');
     return res.status(200).json({
       success: true,
       message: 'Bookings retrieved successfully',
@@ -61,7 +94,9 @@ async function getUserBookings(req, res) {
 async function getProviderBookings(req, res) {
   try {
     const providerId = req.user.id;
-    const bookings = await Booking.find({ provider: providerId }).populate('service').populate('user');
+    const bookings = await Booking.find({ providerId: providerId })
+      .populate('serviceId')
+      .populate('userId', 'name profileImage email');
     return res.status(200).json({
       success: true,
       message: 'Bookings retrieved successfully',
@@ -85,7 +120,10 @@ async function getBookingById(req, res) {
         message: 'Invalid booking ID'
       });
     }
-    const booking = await Booking.findById(bookingId).populate('service').populate('provider').populate('user');
+    const booking = await Booking.findById(bookingId)
+      .populate('serviceId')
+      .populate('providerId', 'name profileImage')
+      .populate('userId', 'name email profileImage');
     if (!booking) {
       return res.status(404).json({
         success: false,
@@ -122,7 +160,7 @@ async function cancelBooking(req, res) {
         message: 'Booking not found'
       });
     }
-    if (booking.user.toString() !== req.user.id) {
+    if (booking.userId.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
         message: 'Unauthorized'
@@ -160,7 +198,7 @@ async function acceptBooking(req, res) {
         message: 'Booking not found'
       });
     }
-    if (booking.provider.toString() !== req.user.id) {
+    if (booking.providerId.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
         message: 'Unauthorized'
@@ -198,7 +236,7 @@ async function rejectBooking(req, res) {
         message: 'Booking not found'
       });
     }
-    if (booking.provider.toString() !== req.user.id) {
+    if (booking.providerId.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
         message: 'Unauthorized'
@@ -236,7 +274,7 @@ async function completeBooking(req, res) {
         message: 'Booking not found'
       });
     }
-    if (booking.provider.toString() !== req.user.id) {
+    if (booking.providerId.toString() !== req.user.id) {
       return res.status(403).json({
         success: false,
         message: 'Unauthorized'
