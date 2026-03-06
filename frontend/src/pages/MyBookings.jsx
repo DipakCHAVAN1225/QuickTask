@@ -111,7 +111,10 @@ export default function MyBookings() {
       const token = localStorage.getItem('token');
       const response = await fetch(`http://localhost:3000/api/bookings/${bookingId}/cancel`, {
         method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' }
+        headers: { 
+          'Authorization': `Bearer ${token}`, 
+          'Content-Type': 'application/json' 
+        }
       });
 
       if (response.ok) {
@@ -129,17 +132,26 @@ export default function MyBookings() {
   const handleSubmitRating = async (bookingId, rating, review) => {
     try {
       const token = localStorage.getItem('token');
-      const response = await fetch(`http://localhost:3000/api/bookings/${bookingId}/rate`, {
-        method: 'PUT',
-        headers: { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ rating, review })
+      // Use the correct review API endpoint
+      const response = await fetch(`http://localhost:3000/api/reviews/create`, {
+        method: 'POST',
+        headers: { 
+          'Authorization': `Bearer ${token}`, 
+          'Content-Type': 'application/json' 
+        },
+        body: JSON.stringify({ 
+          bookingId, 
+          rating, 
+          reviewText: review 
+        })
       });
 
       if (response.ok) {
         fetchUserBookings();
         alert('Rating submitted successfully!');
       } else {
-        alert('Failed to submit rating');
+        const data = await response.json();
+        alert(data.message || 'Failed to submit rating');
       }
     } catch (err) {
       console.error('Error:', err);
